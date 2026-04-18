@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Prime And Even/odd Number Checker </title>
+        <style>
+            body{
+    background-color: turquoise;
+    color: black;
+}
+button{
+    margin-top: 16px;
+    color: white;
+    background-color: teal;
+    border-radius: 10px;
+    padding: 10px 15px;
+    border: 1px solid lightgray;
+}
+input{
+    margin-top: 16px;
+}
+        </style>
+    </head>
+    <center>
+    <body>
+        <h1> Prime Number And Even Number Calculator </h1>
+        <label> Enter A Number </label>
+        <br>
+        <input type="number" id="num1" required>
+        <br>
+        <button onclick="checkPrime()"> Calculate </button>
+        <h2 id="ans1"> </h2>
+        <br>
+        <hr>
+        <label> Enter A Number </label>
+        <input type="number" id="num2" required>
+        <button onclick="checkEven()"> Calculate </button>
+        <h2 id="ans2"> </h2>
+    </body>
+    <script>
+        function checkPrime(){
+            let input = document.getElementById("num1").value;
+            input = Number(input);
+
+            if(input <= 1){
+                document.getElementById("ans1").innerHTML = "not a prime number";
+                return;
+            }
+
+            let isPrime = true;
+            for(let i = 2; i < input; i++){
+
+                if(input%i === 0){
+                    isPrime = false;
+                    break;
+                }
+            }
+
+            if(isPrime){
+                document.getElementById("ans1").innerHTML = input + " Is a prime number";
+            }
+            else{
+                document.getElementById("ans1").innerHTML = input + " Is NOT a prime number";
+            }
+        }
+
+        function checkEven(){
+            let input = document.getElementById("num2").value;
+            input = Number(input);
+
+            if(input%2 === 0){
+                document.getElementById("ans2").innerHTML = input + " Is a even number";
+            }
+            else{
+                document.getElementById("ans2").innerHTML = input + " Is a odd number";
+            }
+        }
+    </script>
+    </center>
+</html>
